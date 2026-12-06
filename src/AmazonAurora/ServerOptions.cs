@@ -1,0 +1,8 @@
+using AmazonAurora.Servers;
+
+namespace AmazonAurora;
+
+public class ServerOptions
+{
+    public DefaultOptions Default { get; set; } = new();
+}
