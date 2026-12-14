@@ -185,9 +185,9 @@ A required credential you never configured fails the call with `AuthSchemeExcept
 
 **Environments.** `options.Environment` selects the target environment (`src/AmazonAurora/Servers/ServerEnvironment.cs`):
 
-| Environment | Value | Hosting |
-| --- | --- | --- |
-| `ServerEnvironment.Production` *(default)* | `production` | Amazon Aurora API endpoint (via Amazon RDS) |
+| Environment | Hosting |
+| --- | --- |
+| `ServerEnvironment.Production` *(default)* | Amazon Aurora API endpoint (via Amazon RDS) |
 
 **1 server group.** Base-URL templates and override points (`options.Server.…`):
 
