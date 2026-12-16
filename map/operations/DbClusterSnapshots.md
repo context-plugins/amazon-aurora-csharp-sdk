@@ -12,6 +12,7 @@ Accessor: `client.DbClusterSnapshots` · Source: `src/AmazonAurora/Api/DbCluster
 - **Signature**: `CreateDbClusterSnapshot(CreateDbClusterSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `CreateDbClusterSnapshotOutput`
+- **Result**: `Task<ApiResult<CreateDbClusterSnapshotOutput, RawError>> CreateDbClusterSnapshotAsResult(CreateDbClusterSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -26,6 +27,7 @@ Accessor: `client.DbClusterSnapshots` · Source: `src/AmazonAurora/Api/DbCluster
 - **Signature**: `DeleteDbClusterSnapshot(DeleteDbClusterSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `DeleteDbClusterSnapshotOutput`
+- **Result**: `Task<ApiResult<DeleteDbClusterSnapshotOutput, RawError>> DeleteDbClusterSnapshotAsResult(DeleteDbClusterSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -40,6 +42,7 @@ Accessor: `client.DbClusterSnapshots` · Source: `src/AmazonAurora/Api/DbCluster
 - **Signature**: `DescribeDbClusterSnapshots(DescribeDbClusterSnapshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `DescribeDbClusterSnapshotsOutput`
+- **Result**: `Task<ApiResult<DescribeDbClusterSnapshotsOutput, RawError>> DescribeDbClusterSnapshotsAsResult(DescribeDbClusterSnapshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

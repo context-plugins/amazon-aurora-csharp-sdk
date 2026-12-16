@@ -12,6 +12,7 @@ Accessor: `client.DbClusters` · Source: `src/AmazonAurora/Api/DbClusters.cs` ·
 - **Signature**: `CreateDbCluster(CreateDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `CreateDbClusterOutput`
+- **Result**: `Task<ApiResult<CreateDbClusterOutput, RawError>> CreateDbClusterAsResult(CreateDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -26,6 +27,7 @@ Accessor: `client.DbClusters` · Source: `src/AmazonAurora/Api/DbClusters.cs` ·
 - **Signature**: `DeleteDbCluster(DeleteDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `DeleteDbClusterOutput`
+- **Result**: `Task<ApiResult<DeleteDbClusterOutput, RawError>> DeleteDbClusterAsResult(DeleteDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -40,6 +42,7 @@ Accessor: `client.DbClusters` · Source: `src/AmazonAurora/Api/DbClusters.cs` ·
 - **Signature**: `DescribeDbClusters(DescribeDbClustersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `DescribeDbClustersOutput`
+- **Result**: `Task<ApiResult<DescribeDbClustersOutput, RawError>> DescribeDbClustersAsResult(DescribeDbClustersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -54,6 +57,7 @@ Accessor: `client.DbClusters` · Source: `src/AmazonAurora/Api/DbClusters.cs` ·
 - **Signature**: `ModifyDbCluster(ModifyDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `ModifyDbClusterOutput`
+- **Result**: `Task<ApiResult<ModifyDbClusterOutput, RawError>> ModifyDbClusterAsResult(ModifyDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -68,6 +72,7 @@ Accessor: `client.DbClusters` · Source: `src/AmazonAurora/Api/DbClusters.cs` ·
 - **Signature**: `RebootDbCluster(RebootDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `RebootDbClusterOutput`
+- **Result**: `Task<ApiResult<RebootDbClusterOutput, RawError>> RebootDbClusterAsResult(RebootDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -82,6 +87,7 @@ Accessor: `client.DbClusters` · Source: `src/AmazonAurora/Api/DbClusters.cs` ·
 - **Signature**: `RestoreDbClusterFromSnapshot(RestoreDbClusterFromSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `RestoreDbClusterFromSnapshotOutput`
+- **Result**: `Task<ApiResult<RestoreDbClusterFromSnapshotOutput, RawError>> RestoreDbClusterFromSnapshotAsResult(RestoreDbClusterFromSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -96,6 +102,7 @@ Accessor: `client.DbClusters` · Source: `src/AmazonAurora/Api/DbClusters.cs` ·
 - **Signature**: `StartDbCluster(StartDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `StartDbClusterOutput`
+- **Result**: `Task<ApiResult<StartDbClusterOutput, RawError>> StartDbClusterAsResult(StartDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -110,6 +117,7 @@ Accessor: `client.DbClusters` · Source: `src/AmazonAurora/Api/DbClusters.cs` ·
 - **Signature**: `StopDbCluster(StopDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `StopDbClusterOutput`
+- **Result**: `Task<ApiResult<StopDbClusterOutput, RawError>> StopDbClusterAsResult(StopDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

@@ -12,6 +12,7 @@ Accessor: `client.DbClusterEndpoints` · Source: `src/AmazonAurora/Api/DbCluster
 - **Signature**: `CreateDbClusterEndpoint(CreateDbClusterEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `CreateDbClusterEndpointOutput`
+- **Result**: `Task<ApiResult<CreateDbClusterEndpointOutput, RawError>> CreateDbClusterEndpointAsResult(CreateDbClusterEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -26,6 +27,7 @@ Accessor: `client.DbClusterEndpoints` · Source: `src/AmazonAurora/Api/DbCluster
 - **Signature**: `DescribeDbClusterEndpoints(DescribeDbClusterEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `DescribeDbClusterEndpointsOutput`
+- **Result**: `Task<ApiResult<DescribeDbClusterEndpointsOutput, RawError>> DescribeDbClusterEndpointsAsResult(DescribeDbClusterEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

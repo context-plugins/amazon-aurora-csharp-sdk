@@ -12,6 +12,7 @@ Accessor: `client.DbInstances` · Source: `src/AmazonAurora/Api/DbInstances.cs` 
 - **Signature**: `CreateDbInstance(CreateDbInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `CreateDbInstanceOutput`
+- **Result**: `Task<ApiResult<CreateDbInstanceOutput, RawError>> CreateDbInstanceAsResult(CreateDbInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -26,6 +27,7 @@ Accessor: `client.DbInstances` · Source: `src/AmazonAurora/Api/DbInstances.cs` 
 - **Signature**: `DeleteDbInstance(DeleteDbInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `DeleteDbInstanceOutput`
+- **Result**: `Task<ApiResult<DeleteDbInstanceOutput, RawError>> DeleteDbInstanceAsResult(DeleteDbInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -40,6 +42,7 @@ Accessor: `client.DbInstances` · Source: `src/AmazonAurora/Api/DbInstances.cs` 
 - **Signature**: `DescribeDbInstances(DescribeDbInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `DescribeDbInstancesOutput`
+- **Result**: `Task<ApiResult<DescribeDbInstancesOutput, RawError>> DescribeDbInstancesAsResult(DescribeDbInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

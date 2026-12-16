@@ -57,6 +57,32 @@ public sealed class GlobalClusters
             cancellationToken);
 
     /// <summary>
+    /// Amazon Aurora Create Global Cluster
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateGlobalClusterOutput"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Creates an Aurora global database spread across multiple Amazon Web Services Regions.
+    /// </remarks>
+    public Task<ApiResult<CreateGlobalClusterOutput, RawError>> CreateGlobalClusterAsResult(CreateGlobalClusterRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/?Action=CreateGlobalCluster"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateGlobalClusterOutput>(),
+            RawErrorResponse.Instance,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Amazon Aurora Delete Global Cluster
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -84,6 +110,32 @@ public sealed class GlobalClusters
             cancellationToken);
 
     /// <summary>
+    /// Amazon Aurora Delete Global Cluster
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DeleteGlobalClusterOutput"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a global database cluster. The primary and secondary clusters must already be detached or deleted before attempting to delete a global cluster.
+    /// </remarks>
+    public Task<ApiResult<DeleteGlobalClusterOutput, RawError>> DeleteGlobalClusterAsResult(DeleteGlobalClusterRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/?Action=DeleteGlobalCluster"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<DeleteGlobalClusterOutput>(),
+            RawErrorResponse.Instance,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Amazon Aurora Describe Global Clusters
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -98,6 +150,32 @@ public sealed class GlobalClusters
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/?Action=DescribeGlobalClusters"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<DescribeGlobalClustersOutput>(),
+            RawErrorResponse.Instance,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Amazon Aurora Describe Global Clusters
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DescribeGlobalClustersOutput"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Returns information about Aurora global database clusters.
+    /// </remarks>
+    public Task<ApiResult<DescribeGlobalClustersOutput, RawError>> DescribeGlobalClustersAsResult(DescribeGlobalClustersRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/?Action=DescribeGlobalClusters"),
             [],
             [],

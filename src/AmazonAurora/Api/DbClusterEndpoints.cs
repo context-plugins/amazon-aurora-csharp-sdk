@@ -57,6 +57,32 @@ public sealed class DbClusterEndpoints
             cancellationToken);
 
     /// <summary>
+    /// Amazon Aurora Create DB Cluster Endpoint
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateDbClusterEndpointOutput"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a new custom endpoint and associates it with an Amazon Aurora DB cluster.
+    /// </remarks>
+    public Task<ApiResult<CreateDbClusterEndpointOutput, RawError>> CreateDbClusterEndpointAsResult(CreateDbClusterEndpointRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/?Action=CreateDBClusterEndpoint"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateDbClusterEndpointOutput>(),
+            RawErrorResponse.Instance,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Amazon Aurora Describe DB Cluster Endpoints
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -71,6 +97,32 @@ public sealed class DbClusterEndpoints
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/?Action=DescribeDBClusterEndpoints"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<DescribeDbClusterEndpointsOutput>(),
+            RawErrorResponse.Instance,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Amazon Aurora Describe DB Cluster Endpoints
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DescribeDbClusterEndpointsOutput"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Returns information about endpoints for an Amazon Aurora DB cluster.
+    /// </remarks>
+    public Task<ApiResult<DescribeDbClusterEndpointsOutput, RawError>> DescribeDbClusterEndpointsAsResult(DescribeDbClusterEndpointsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/?Action=DescribeDBClusterEndpoints"),
             [],
             [],

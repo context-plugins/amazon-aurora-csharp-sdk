@@ -57,6 +57,32 @@ public sealed class DbClusterParameterGroups
             cancellationToken);
 
     /// <summary>
+    /// Amazon Aurora Create DB Cluster Parameter Group
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateDbClusterParameterGroupOutput"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a new DB cluster parameter group. Parameters in a DB cluster parameter group apply to all of the instances in a DB cluster.
+    /// </remarks>
+    public Task<ApiResult<CreateDbClusterParameterGroupOutput, RawError>> CreateDbClusterParameterGroupAsResult(CreateDbClusterParameterGroupRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/?Action=CreateDBClusterParameterGroup"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateDbClusterParameterGroupOutput>(),
+            RawErrorResponse.Instance,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Amazon Aurora Describe DB Cluster Parameter Groups
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -71,6 +97,32 @@ public sealed class DbClusterParameterGroups
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/?Action=DescribeDBClusterParameterGroups"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<DescribeDbClusterParameterGroupsOutput>(),
+            RawErrorResponse.Instance,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Amazon Aurora Describe DB Cluster Parameter Groups
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DescribeDbClusterParameterGroupsOutput"/> of <see cref="RawError"/> instance.</returns>
+    /// <remarks>
+    /// Returns a list of DBClusterParameterGroup descriptions.
+    /// </remarks>
+    public Task<ApiResult<DescribeDbClusterParameterGroupsOutput, RawError>> DescribeDbClusterParameterGroupsAsResult(DescribeDbClusterParameterGroupsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/?Action=DescribeDBClusterParameterGroups"),
             [],
             [],

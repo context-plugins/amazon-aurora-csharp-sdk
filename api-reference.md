@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -55,6 +55,36 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterEndpoints.CreateDbClusterEndpointAsResult(new CreateDbClusterEndpointRequest
+{
+    Body = new CreateDbClusterEndpointInput
+    {
+        DbClusterIdentifier = "my-aurora-cluster",
+        DbClusterEndpointIdentifier = "my-custom-endpoint",
+        EndpointType = EndpointType.Reader,
+        StaticMembers = ["my-aurora-instance-1"],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDbClusterEndpointOutput
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -73,6 +103,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CreateDbClusterEndpointOutput](src/AmazonAurora/Models/CreateDbClusterEndpointOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAurora/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonAurora/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDbClusterEndpointOutput, RawError&gt;&gt; CreateDbClusterEndpointAsResult(CreateDbClusterEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -121,6 +153,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterEndpoints.DescribeDbClusterEndpointsAsResult(new DescribeDbClusterEndpointsRequest
+{
+    Body = new DescribeDbClusterEndpointsInput { DbClusterIdentifier = "my-aurora-cluster", MaxRecords = 20 },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDbClusterEndpointsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -139,6 +195,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[DescribeDbClusterEndpointsOutput](src/AmazonAurora/Models/DescribeDbClusterEndpointsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAurora/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonAurora/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDbClusterEndpointsOutput, RawError&gt;&gt; DescribeDbClusterEndpointsAsResult(DescribeDbClusterEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -197,6 +255,36 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterParameterGroups.CreateDbClusterParameterGroupAsResult(
+    new CreateDbClusterParameterGroupRequest
+    {
+        Body = new CreateDbClusterParameterGroupInput
+        {
+            DbClusterParameterGroupName = "my-aurora-pg-params",
+            DbParameterGroupFamily = "aurora-postgresql15",
+            Description = "Custom parameter group for Aurora PostgreSQL",
+        },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDbClusterParameterGroupOutput
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -215,6 +303,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CreateDbClusterParameterGroupOutput](src/AmazonAurora/Models/CreateDbClusterParameterGroupOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAurora/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonAurora/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDbClusterParameterGroupOutput, RawError&gt;&gt; CreateDbClusterParameterGroupAsResult(CreateDbClusterParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -264,6 +354,31 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterParameterGroups.DescribeDbClusterParameterGroupsAsResult(
+    new DescribeDbClusterParameterGroupsRequest
+    {
+        Body = new DescribeDbClusterParameterGroupsInput { MaxRecords = 20 },
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDbClusterParameterGroupsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -282,6 +397,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[DescribeDbClusterParameterGroupsOutput](src/AmazonAurora/Models/DescribeDbClusterParameterGroupsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAurora/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonAurora/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDbClusterParameterGroupsOutput, RawError&gt;&gt; DescribeDbClusterParameterGroupsAsResult(DescribeDbClusterParameterGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -339,6 +456,35 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterSnapshots.CreateDbClusterSnapshotAsResult(new CreateDbClusterSnapshotRequest
+{
+    Body = new CreateDbClusterSnapshotInput
+    {
+        DbClusterSnapshotIdentifier = "my-cluster-snapshot",
+        DbClusterIdentifier = "my-aurora-cluster",
+        Tags = [new Tag { Key = "Purpose", Value = "Backup" }],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDbClusterSnapshotOutput
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -357,6 +503,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CreateDbClusterSnapshotOutput](src/AmazonAurora/Models/CreateDbClusterSnapshotOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAurora/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonAurora/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDbClusterSnapshotOutput, RawError&gt;&gt; CreateDbClusterSnapshotAsResult(CreateDbClusterSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -405,6 +553,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterSnapshots.DeleteDbClusterSnapshotAsResult(new DeleteDbClusterSnapshotRequest
+{
+    Body = new DeleteDbClusterSnapshotInput { DbClusterSnapshotIdentifier = "my-cluster-snapshot" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteDbClusterSnapshotOutput
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -423,6 +595,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[DeleteDbClusterSnapshotOutput](src/AmazonAurora/Models/DeleteDbClusterSnapshotOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAurora/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonAurora/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteDbClusterSnapshotOutput, RawError&gt;&gt; DeleteDbClusterSnapshotAsResult(DeleteDbClusterSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -471,6 +645,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusterSnapshots.DescribeDbClusterSnapshotsAsResult(new DescribeDbClusterSnapshotsRequest
+{
+    Body = new DescribeDbClusterSnapshotsInput { DbClusterIdentifier = "my-aurora-cluster", MaxRecords = 20 },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDbClusterSnapshotsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -489,6 +687,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[DescribeDbClusterSnapshotsOutput](src/AmazonAurora/Models/DescribeDbClusterSnapshotsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAurora/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonAurora/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDbClusterSnapshotsOutput, RawError&gt;&gt; DescribeDbClusterSnapshotsAsResult(DescribeDbClusterSnapshotsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -553,6 +753,42 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusters.CreateDbClusterAsResult(new CreateDbClusterRequest
+{
+    Body = new CreateDbClusterInput
+    {
+        DbClusterIdentifier = "my-aurora-cluster",
+        Engine = Engine.AuroraPostgresql,
+        EngineVersion = "15.3",
+        MasterUsername = "admin",
+        MasterUserPassword = "MyPassword123!",
+        DatabaseName = "mydb",
+        DbSubnetGroupName = "my-subnet-group",
+        VpcSecurityGroupIds = ["sg-12345678"],
+        BackupRetentionPeriod = 7,
+        Tags = [new Tag { Key = "Environment", Value = "Production" }],
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDbClusterOutput
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -571,6 +807,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CreateDbClusterOutput](src/AmazonAurora/Models/CreateDbClusterOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAurora/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonAurora/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDbClusterOutput, RawError&gt;&gt; CreateDbClusterAsResult(CreateDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -619,6 +857,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusters.DeleteDbClusterAsResult(new DeleteDbClusterRequest
+{
+    Body = new DeleteDbClusterInput { DbClusterIdentifier = "my-aurora-cluster", SkipFinalSnapshot = true },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteDbClusterOutput
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -637,6 +899,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[DeleteDbClusterOutput](src/AmazonAurora/Models/DeleteDbClusterOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAurora/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonAurora/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteDbClusterOutput, RawError&gt;&gt; DeleteDbClusterAsResult(DeleteDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -685,6 +949,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusters.DescribeDbClustersAsResult(new DescribeDbClustersRequest
+{
+    Body = new DescribeDbClustersInput { MaxRecords = 20 },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDbClustersOutput
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -703,6 +991,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[DescribeDbClustersOutput](src/AmazonAurora/Models/DescribeDbClustersOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAurora/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonAurora/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDbClustersOutput, RawError&gt;&gt; DescribeDbClustersAsResult(DescribeDbClustersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -756,6 +1046,35 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusters.ModifyDbClusterAsResult(new ModifyDbClusterRequest
+{
+    Body = new ModifyDbClusterInput
+    {
+        DbClusterIdentifier = "my-aurora-cluster",
+        BackupRetentionPeriod = 14,
+        ApplyImmediately = true,
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ModifyDbClusterOutput
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -774,6 +1093,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[ModifyDbClusterOutput](src/AmazonAurora/Models/ModifyDbClusterOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAurora/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonAurora/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ModifyDbClusterOutput, RawError&gt;&gt; ModifyDbClusterAsResult(ModifyDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -822,6 +1143,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusters.RebootDbClusterAsResult(new RebootDbClusterRequest
+{
+    Body = new RebootDbClusterInput { DbClusterIdentifier = "my-aurora-cluster" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RebootDbClusterOutput
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -840,6 +1185,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[RebootDbClusterOutput](src/AmazonAurora/Models/RebootDbClusterOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAurora/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonAurora/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RebootDbClusterOutput, RawError&gt;&gt; RebootDbClusterAsResult(RebootDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -893,6 +1240,35 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusters.RestoreDbClusterFromSnapshotAsResult(new RestoreDbClusterFromSnapshotRequest
+{
+    Body = new RestoreDbClusterFromSnapshotInput
+    {
+        DbClusterIdentifier = "my-restored-cluster",
+        SnapshotIdentifier = "my-cluster-snapshot",
+        Engine = "aurora-postgresql",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RestoreDbClusterFromSnapshotOutput
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -911,6 +1287,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[RestoreDbClusterFromSnapshotOutput](src/AmazonAurora/Models/RestoreDbClusterFromSnapshotOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAurora/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonAurora/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RestoreDbClusterFromSnapshotOutput, RawError&gt;&gt; RestoreDbClusterFromSnapshotAsResult(RestoreDbClusterFromSnapshotRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -959,6 +1337,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusters.StartDbClusterAsResult(new StartDbClusterRequest
+{
+    Body = new StartDbClusterInput { DbClusterIdentifier = "my-aurora-cluster" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartDbClusterOutput
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -977,6 +1379,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[StartDbClusterOutput](src/AmazonAurora/Models/StartDbClusterOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAurora/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonAurora/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartDbClusterOutput, RawError&gt;&gt; StartDbClusterAsResult(StartDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1025,6 +1429,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbClusters.StopDbClusterAsResult(new StopDbClusterRequest
+{
+    Body = new StopDbClusterInput { DbClusterIdentifier = "my-aurora-cluster" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StopDbClusterOutput
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1043,6 +1471,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[StopDbClusterOutput](src/AmazonAurora/Models/StopDbClusterOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAurora/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonAurora/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StopDbClusterOutput, RawError&gt;&gt; StopDbClusterAsResult(StopDbClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1101,6 +1531,36 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbInstances.CreateDbInstanceAsResult(new CreateDbInstanceRequest
+{
+    Body = new CreateDbInstanceInput
+    {
+        DbInstanceIdentifier = "my-aurora-instance",
+        DbInstanceClass = "db.r6g.large",
+        Engine = Engine.AuroraPostgresql,
+        DbClusterIdentifier = "my-aurora-cluster",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDbInstanceOutput
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1119,6 +1579,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CreateDbInstanceOutput](src/AmazonAurora/Models/CreateDbInstanceOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAurora/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonAurora/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDbInstanceOutput, RawError&gt;&gt; CreateDbInstanceAsResult(CreateDbInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1167,6 +1629,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbInstances.DeleteDbInstanceAsResult(new DeleteDbInstanceRequest
+{
+    Body = new DeleteDbInstanceInput { DbInstanceIdentifier = "my-aurora-instance" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteDbInstanceOutput
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1185,6 +1671,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[DeleteDbInstanceOutput](src/AmazonAurora/Models/DeleteDbInstanceOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAurora/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonAurora/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteDbInstanceOutput, RawError&gt;&gt; DeleteDbInstanceAsResult(DeleteDbInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1233,6 +1721,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DbInstances.DescribeDbInstancesAsResult(new DescribeDbInstancesRequest
+{
+    Body = new DescribeDbInstancesInput { MaxRecords = 20 },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeDbInstancesOutput
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1251,6 +1763,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[DescribeDbInstancesOutput](src/AmazonAurora/Models/DescribeDbInstancesOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAurora/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonAurora/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeDbInstancesOutput, RawError&gt;&gt; DescribeDbInstancesAsResult(DescribeDbInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1307,6 +1821,34 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GlobalClusters.CreateGlobalClusterAsResult(new CreateGlobalClusterRequest
+{
+    Body = new CreateGlobalClusterInput
+    {
+        GlobalClusterIdentifier = "my-global-cluster",
+        SourceDbClusterIdentifier = "arn:aws:rds:us-east-1:123456789012:cluster:my-aurora-cluster",
+    },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateGlobalClusterOutput
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1325,6 +1867,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[CreateGlobalClusterOutput](src/AmazonAurora/Models/CreateGlobalClusterOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAurora/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonAurora/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateGlobalClusterOutput, RawError&gt;&gt; CreateGlobalClusterAsResult(CreateGlobalClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1373,6 +1917,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GlobalClusters.DeleteGlobalClusterAsResult(new DeleteGlobalClusterRequest
+{
+    Body = new DeleteGlobalClusterInput { GlobalClusterIdentifier = "my-global-cluster" },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteGlobalClusterOutput
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1391,6 +1959,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[DeleteGlobalClusterOutput](src/AmazonAurora/Models/DeleteGlobalClusterOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAurora/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonAurora/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteGlobalClusterOutput, RawError&gt;&gt; DeleteGlobalClusterAsResult(DeleteGlobalClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1439,6 +2009,30 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GlobalClusters.DescribeGlobalClustersAsResult(new DescribeGlobalClustersRequest
+{
+    Body = new DescribeGlobalClustersInput { MaxRecords = 20 },
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeGlobalClustersOutput
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1457,6 +2051,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>[DescribeGlobalClustersOutput](src/AmazonAurora/Models/DescribeGlobalClustersOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAurora/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonAurora/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeGlobalClustersOutput, RawError&gt;&gt; DescribeGlobalClustersAsResult(DescribeGlobalClustersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

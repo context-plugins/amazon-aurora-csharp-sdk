@@ -12,6 +12,7 @@ Accessor: `client.GlobalClusters` · Source: `src/AmazonAurora/Api/GlobalCluster
 - **Signature**: `CreateGlobalCluster(CreateGlobalClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `CreateGlobalClusterOutput`
+- **Result**: `Task<ApiResult<CreateGlobalClusterOutput, RawError>> CreateGlobalClusterAsResult(CreateGlobalClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -26,6 +27,7 @@ Accessor: `client.GlobalClusters` · Source: `src/AmazonAurora/Api/GlobalCluster
 - **Signature**: `DeleteGlobalCluster(DeleteGlobalClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `DeleteGlobalClusterOutput`
+- **Result**: `Task<ApiResult<DeleteGlobalClusterOutput, RawError>> DeleteGlobalClusterAsResult(DeleteGlobalClusterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -40,6 +42,7 @@ Accessor: `client.GlobalClusters` · Source: `src/AmazonAurora/Api/GlobalCluster
 - **Signature**: `DescribeGlobalClusters(DescribeGlobalClustersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `DescribeGlobalClustersOutput`
+- **Result**: `Task<ApiResult<DescribeGlobalClustersOutput, RawError>> DescribeGlobalClustersAsResult(DescribeGlobalClustersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

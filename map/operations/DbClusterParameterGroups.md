@@ -12,6 +12,7 @@ Accessor: `client.DbClusterParameterGroups` · Source: `src/AmazonAurora/Api/DbC
 - **Signature**: `CreateDbClusterParameterGroup(CreateDbClusterParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `CreateDbClusterParameterGroupOutput`
+- **Result**: `Task<ApiResult<CreateDbClusterParameterGroupOutput, RawError>> CreateDbClusterParameterGroupAsResult(CreateDbClusterParameterGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -26,6 +27,7 @@ Accessor: `client.DbClusterParameterGroups` · Source: `src/AmazonAurora/Api/DbC
 - **Signature**: `DescribeDbClusterParameterGroups(DescribeDbClusterParameterGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
 - **Returns**: `DescribeDbClusterParameterGroupsOutput`
+- **Result**: `Task<ApiResult<DescribeDbClusterParameterGroupsOutput, RawError>> DescribeDbClusterParameterGroupsAsResult(DescribeDbClusterParameterGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
